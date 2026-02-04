@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question ❤️</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffebee; /* Soft Pink */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            max-width: 400px;
+            z-index: 1;
+        }
+
+        img {
+            width: 180px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        #yesButton {
+            background-color: #ff4081;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.4);
+        }
+
+        #yesButton:hover {
+            transform: scale(1.1);
+            background-color: #f50057;
+        }
+
+        #noButton {
+            background-color: #bdbdbd;
+            color: white;
+            position: absolute; /* This allows it to jump around */
+            transition: 0.1s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img id="display-image" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eHByZ3RreHlxam5qZzRyeHgzamR4eHh4eHh4eHh4eHh4eHh4JnBlPXM/MDJ9uLGiTLvS3CAvYe/giphy.gif" alt="Cute Cat">
+        
+        <h1 id="question">Will you be my Valentine? ❤️</h1>
+        
+        <div class="buttons">
+            <button id="yesButton" onclick="celebrate()">Yes!</button>
+            <button id="noButton" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            // Get random coordinates within the window
+            const x = Math.random() * (window.innerWidth - document.getElementById('noButton').offsetWidth);
+            const y = Math.random() * (window.innerHeight - document.getElementById('noButton').offsetHeight);
+            
+            const noBtn = document.getElementById('noButton');
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        function celebrate() {
+            // Change the text and image
+            document.getElementById('question').innerHTML = "Yay! See you on the 14th! 🥰";
+            document.getElementById('display-image').src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eHByZ3RreHlxam5qZzRyeHgzamR4eHh4eHh4eHh4eHh4eHh4JnBlPXM/KztT2c4u8mYYUiMKdJ/giphy.gif";
+            
+            // Hide the buttons
+            document.querySelector('.buttons').style.display = 'none';
+
+            // Confetti Blast!
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4081', '#ffffff']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff4081', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
